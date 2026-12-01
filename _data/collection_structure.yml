@@ -5336,6 +5336,16 @@ llm:
             - architecture
             - attention
             - linear
+          - title: 'cuDNN Linear Attention: Optimized Mamba-2, GDN, GDP, KDA, and
+              GDN-2 Kernels for NVIDIA GPUs'
+            date: '2026-11-01'
+            url: /papers/llm/algorithm/architecture/attention/linear/2026/11/01/cudnn-linear-attention-optimized-mamba-2-gdn-gdp-kda-and-gdn-2-kernels-for-nvidia-gpus.html
+            categories:
+            - llm
+            - algorithm
+            - architecture
+            - attention
+            - linear
           - title: 'MiniMax-01: Scaling Foundation Models with Lightning Attention'
             date: '2025-01-01'
             url: /papers/llm/algorithm/architecture/attention/linear/2025/01/01/minimax-01-scaling-foundation-models-with-lightning-attention.html
