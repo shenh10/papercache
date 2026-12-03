@@ -5647,6 +5647,14 @@ llm:
           - algorithm
           - architecture
           - transformer-variant
+        - title: 'SMELT: Scaling Laws for Compute-Matched MoE Looped Transformers'
+          date: '2026-09-01'
+          url: /papers/llm/algorithm/architecture/transformer-variant/2026/09/01/smelt-scaling-laws-for-compute-matched-moe-looped-transformers.html
+          categories:
+          - llm
+          - algorithm
+          - architecture
+          - transformer-variant
         - title: Parallel Loop Transformer for Efficient Test-Time Computation Scaling
           date: '2025-10-01'
           url: /papers/llm/algorithm/architecture/transformer-variant/2025/10/01/parallel-loop-transformer-for-efficient-test-time-computation-scaling.html
