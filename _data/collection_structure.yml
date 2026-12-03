@@ -4700,6 +4700,13 @@ llm:
         - llm
         - algorithm
         - models
+      - title: 'MiniMax-M4: Scaling Model Intelligence Under Compute Constraints'
+        date: '2026-12-01'
+        url: /papers/llm/algorithm/models/2026/12/01/minimax-m4-scaling-model-intelligence-under-compute-constraints.html
+        categories:
+        - llm
+        - algorithm
+        - models
       - title: 'System Card: Claude Opus 5'
         date: '2026-07-01'
         url: /papers/llm/algorithm/models/2026/07/01/system-card-claude-opus-5.html
