@@ -2822,6 +2822,13 @@ llm:
         - llm
         - engineering
         - moe
+      - title: Grouped Mixture-of-Experts
+        date: '2026-11-01'
+        url: /papers/llm/engineering/moe/2026/11/01/grouped-mixture-of-experts.html
+        categories:
+        - llm
+        - engineering
+        - moe
       - title: 'Netmoe: Accelerating Moe Training Through Dynamic Sample Placement'
         date: '2025-04-01'
         url: /papers/llm/engineering/moe/2025/04/01/netmoe-accelerating-moe-training-through-dynamic-sample-placement.html
