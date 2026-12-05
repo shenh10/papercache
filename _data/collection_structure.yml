@@ -6142,6 +6142,13 @@ llm:
         - llm
         - algorithm
         - pretrain_sft
+      - title: 'StratEdit: Curing Overthinking via 0.3% Weight Edits Without RL'
+        date: '2026-12-01'
+        url: /papers/llm/algorithm/pretrain_sft/2026/12/01/stratedit-curing-overthinking-via-03-weight-edits-without-rl.html
+        categories:
+        - llm
+        - algorithm
+        - pretrain_sft
       - title: 'SkyLadder: Better and Faster Pretraining via Context Window Scheduling'
         date: '2025-12-01'
         url: /papers/llm/algorithm/pretrain_sft/2025/12/01/skyladder-better-and-faster-pretraining-via-context-window-scheduling.html
