@@ -483,14 +483,22 @@
     
     /* 移动端MathJax优化样式 */
     @media (max-width: 768px) {
+      /* 字号给所有公式,行内的也要跟着正文缩。 */
       .MathJax {
         font-size: 0.9em !important;
         line-height: 1.2 !important;
+      }
+
+      /* 横向滚动只给 display 公式。`.MathJax` 是 MathJax 3 给每个
+         mjx-container 都加的类,行内公式也有它,而 overflow 对非替换的
+         display:inline 元素本就不生效 —— 写在那里只会让规则的意图失真。
+         display 公式唯一可靠的标志是 display="true" 属性。 */
+      mjx-container[display="true"] {
         max-width: 100% !important;
         overflow-x: auto !important;
         overflow-y: hidden !important;
       }
-      
+
       .MathJax_Display {
         margin: 1em 0 !important;
         padding: 0.5em !important;
@@ -558,23 +566,24 @@
         minScale: 0.5,
         adaptiveCSS: true
       },
-      // 移动端启动配置
+      // 启动配置：只跑 defaultReady 挂上的那一轮排版。
+      //
+      // 这里曾经在 window.innerWidth <= 768 时紧接着再调一次
+      // MathJax.typesetPromise()，于是移动端有两轮排版并发走同一批文本
+      // 节点：一轮记下某节点里 $ 定界符的 offset，另一轮先把该节点切开，
+      // 前者再 splitText 就越界，抛
+      //   Failed to execute 'splitText' on 'Text': The offset N is larger
+      //   than the Text node's length
+      // promise 断掉、剩下整篇不再排版。实测本站 M4 那篇在 390px 下只排出
+      // 111 个公式容器（桌面 496），正文里留着 351 对裸 $...$ 当源码显示。
+      // 要在首轮排版之后做事，用 MathJax.startup.promise.then()，不要再
+      // 开一轮 typesetPromise()。
+      //
+      // 它当年顺手设的 font-size / line-height 内联样式也不必要：同样的值
+      // 本文件上方的 @media (max-width: 768px) 里已经声明过。
       startup: {
         ready: function () {
           MathJax.startup.defaultReady();
-          console.log('MathJax is loaded and ready for mobile');
-          
-          // 移动端特殊处理
-          if (window.innerWidth <= 768) {
-            // 调整移动端数学公式缩放
-            MathJax.typesetPromise().then(() => {
-              const mathElements = document.querySelectorAll('.MathJax');
-              mathElements.forEach(element => {
-                element.style.fontSize = '0.9em';
-                element.style.lineHeight = '1.2';
-              });
-            });
-          }
         }
       }
     };

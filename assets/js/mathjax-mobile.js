@@ -15,30 +15,17 @@
   function configureMathJaxForMobile() {
     if (!window.MathJax) return;
     
-    // 更新配置以优化移动端
-    MathJax.config = MathJax.config || {};
-    MathJax.config.chtml = MathJax.config.chtml || {};
-    
-    // 移动端特定配置
-    Object.assign(MathJax.config.chtml, {
-      scale: 0.9,
-      minScale: 0.5,
-      maxScale: 1.5,
-      adaptiveCSS: true,
-      linebreaks: {
-        automatic: true,
-        width: 'container'
-      },
-      mtextInheritFont: true
-    });
-    
+    // 不在这里改 MathJax.config:本脚本在 DOMContentLoaded 才跑,那时
+    // 输出 jax 已经按 head.html 里的配置建好了,改它不起作用。(而且
+    // chtml.linebreaks 是 MathJax 2 的选项名,MathJax 3 并不认。)
+    // 需要调渲染参数就改 head.html 里 window.MathJax 的声明。
+
     // 添加移动端样式
     const style = document.createElement('style');
     style.textContent = `
       @media (max-width: 768px) {
-        .MathJax {
-          font-size: 0.9em !important;
-          line-height: 1.3 !important;
+        /* 同上:只给 display 公式,不给行内公式 */
+        mjx-container[display="true"] {
           max-width: 100% !important;
           overflow-x: auto !important;
           overflow-y: hidden !important;
@@ -83,7 +70,12 @@
   function enhanceMathScrolling() {
     if (!isMobile()) return;
     
-    const mathElements = document.querySelectorAll('.MathJax_Display, .MathJax');
+    // 只有 display 公式需要横向滚动。`.MathJax` 是 MathJax 3 给每个
+    // mjx-container 都加的类,inline 公式也有它;给行内盒加 overflow 既
+    // 无用(CSS 的 overflow 对非替换的 display:inline 元素不生效)又会让
+    // 意图失真。display 公式唯一可靠的标志是 display="true" 属性。
+    const mathElements = document.querySelectorAll(
+      'mjx-container[display="true"], .MathJax_Display');
     mathElements.forEach(element => {
       // 添加触摸滚动支持
       element.style.webkitOverflowScrolling = 'touch';
