@@ -3144,6 +3144,14 @@ llm:
         - engineering
         - train
         tag: mlsys26
+      - title: 'Generalized Tensor Parallelism: Powering Trillion-Parameter LLM Training
+          at 10+ EFLOP/s'
+        date: '2026-11-01'
+        url: /papers/llm/engineering/train/2026/11/01/generalized-tensor-parallelism-powering-trillion-parameter-llm-training-at-10-eflops.html
+        categories:
+        - llm
+        - engineering
+        - train
       - title: Fault-Tolerant Hybrid-Parallel Training at Scale with Reliable and
           Efficient In-memory Checkpointing
         date: '2023-10-01'
