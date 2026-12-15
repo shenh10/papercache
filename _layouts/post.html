@@ -372,8 +372,8 @@ layout: default
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
 }
 
-/* SVG 响应式样式 */
-.post-content svg {
+/* SVG 响应式样式（图表用；MathJax SVG 输出的公式在 mjx-container 里，不套图片样式，否则行内公式会被拉成居中的块） */
+.post-content svg:not(mjx-container svg) {
   max-width: 100% !important; /* 不超过容器宽度 */
   width: 100% !important; /* 移动端占满宽度 */
   height: auto !important; /* 保持长宽比 */
@@ -387,7 +387,7 @@ layout: default
   object-fit: contain; /* 保持长宽比 */
 }
 
-.post-content svg:hover {
+.post-content svg:not(mjx-container svg):hover {
   transform: scale(1.02);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
 }
@@ -431,7 +431,7 @@ layout: default
 /* 大屏幕：限制图片最大显示宽度，但不超过原始分辨率 */
 @media (min-width: 768px) {
   .post-content img,
-  .post-content svg {
+  .post-content svg:not(mjx-container svg) {
     max-width: min(100%, 800px) !important; /* 最大800px，但不超过容器和原始尺寸 */
     width: auto !important; /* 不强制宽度，让图片自然显示 */
     height: auto !important; /* 确保保持长宽比 */
@@ -455,7 +455,7 @@ layout: default
 /* 超大屏幕：进一步限制最大宽度 */
 @media (min-width: 1400px) {
   .post-content img,
-  .post-content svg {
+  .post-content svg:not(mjx-container svg) {
     max-width: min(100%, 900px) !important; /* 超大屏幕最大900px */
   }
   
@@ -629,7 +629,7 @@ layout: default
   }
   
   .post-content img,
-  .post-content svg {
+  .post-content svg:not(mjx-container svg) {
     margin: 1rem auto;
     border-radius: 6px;
     max-width: 100% !important; /* 不超过容器宽度和原始尺寸 */
@@ -683,7 +683,7 @@ layout: default
     const closeBtn = lightbox.querySelector('.lightbox-close');
     
     // 为所有图片和SVG添加点击事件
-    const images = document.querySelectorAll('.post-content img, .post-content svg');
+    const images = document.querySelectorAll('.post-content img, .post-content svg:not(mjx-container svg)');
     images.forEach(element => {
       // 跳过已经有点击事件的元素（如链接中的图片）
       if (element.closest('a')) {
