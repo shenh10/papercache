@@ -3028,6 +3028,14 @@ llm:
         - llm
         - engineering
         - train
+      - title: 'Tools of the Trade: C2C Activation Offloading on Grace Blackwell'
+        date: '2026-03-01'
+        url: /papers/llm/engineering/train/2026/03/01/tools-of-the-trade-c2c-activation-offloading-on-grace-blackwell.html
+        categories:
+        - llm
+        - engineering
+        - train
+        tag: blog
       - title: Speeding up Variable-Length Training with Dynamic Context Parallelism
           and NVIDIA Megatron Core
         date: '2026-01-01'
