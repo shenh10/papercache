@@ -1835,6 +1835,15 @@ llm:
           - inference
           - kvcache
           tag: nips25
+        - title: 'HiSparse: Scaling Sparse-Attention Decoding with Hierarchical KV
+            Cache Management'
+          date: '2026-08-01'
+          url: /papers/llm/engineering/inference/kvcache/2026/08/01/hisparse-scaling-sparse-attention-decoding-with-hierarchical-kv-cache-management.html
+          categories:
+          - llm
+          - engineering
+          - inference
+          - kvcache
         - title: Do Large Language Models Need a Content Delivery Network?
           date: '2024-10-01'
           url: /papers/llm/engineering/inference/kvcache/2024/10/01/do-large-language-models-need-a-content-delivery-network.html
