@@ -4018,6 +4018,14 @@ llm:
         - llm
         - engineering
         - rl
+      - title: 'NeMo-DCR: Bit-Exact Delta-Compressed Refit for Scalable Agentic RL
+          at Trillion-Parameter Scale'
+        date: '2026-10-01'
+        url: /papers/llm/engineering/rl/2026/10/01/nemo-dcr-bit-exact-delta-compressed-refit-for-scalable-agentic-rl-at-trillion-parameter-scale.html
+        categories:
+        - llm
+        - engineering
+        - rl
       - title: 'ROLLMUX: Phase-Level Multiplexing for Disaggregated RL Post-Training'
         date: '2025-12-01'
         url: /papers/llm/engineering/rl/2025/12/01/rollmux-phase-level-multiplexing-for-disaggregated-rl-post-training.html
