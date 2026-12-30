@@ -2214,6 +2214,14 @@ llm:
           - inference
           - low_precision
           tag: mlsys26
+        - title: End-to-End 4-Bit Training
+          date: '2026-11-01'
+          url: /papers/llm/engineering/inference/low_precision/2026/11/01/end-to-end-4-bit-training.html
+          categories:
+          - llm
+          - engineering
+          - inference
+          - low_precision
         - title: 'PM-KVQ: Progressive Mixed-Precision KV Cache Quantization for Long-CoT
             LLMs'
           date: '2026-04-01'
